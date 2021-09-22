@@ -5,7 +5,7 @@ The document's purpose is to provide the step-by-step guide for Buildben Trial V
 
 Buildben Trial Version EKS cluster consists of backend service, PostgreSQL database, MinIO cluster, and 3 worker agents.
 
-# Prerequisites
+> # Prerequisites
 
 The executor should have the full admin permissions for the AWS account resources and log in and execute sudo commands on the dedicated `ec2` instance.
 Access key to be generated for the executor admin user to be used in `aws-cli` configuration on the `ec2` instance and Jenkins pipeline script.
@@ -18,7 +18,7 @@ The following software is to be installed on the `ec2` instance:
 `aws-cli` on `ec2` insurance to be configured with executor admin user credentials.
 Appendix A describes in detail the required steps/commands/settings for each requirement.
 
-# Buildben Trial Version EKS Cluster Installation
+> # Buildben Trial Version EKS Cluster Installation
 
 **1.** Login to ec2 instance with executor admin user
 
@@ -90,7 +90,6 @@ The expected output example:
 
 **Copy the printed link for future use.**
 
-> hh
 
 
 
