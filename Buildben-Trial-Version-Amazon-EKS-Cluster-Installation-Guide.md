@@ -21,14 +21,22 @@ Appendix A describes in detail the required steps/commands/settings for each req
 # Buildben Trial Version EKS Cluster Installation
 
 1. Login to ec2 instance with executor admin user
-2. Run the following command to create Amazon EKS cluster
+
+2. Run the following command to create Amazon EKS cluster:
+
 `eksctl create cluster --name=buildben-eks --instance-types=m5.large --nodes-min=3 --nodes-max=3`
-The command will create an EKS cluster named buildben-eks in the default eu-central-1 region with 3 nodes of m5.large type.
+
+The command will create an EKS cluster named **buildben-eks** in the default `eu-central-1` region with 3 nodes of `m5.large` type.
 The process can take up to 15 mins.
-After the cluster creation was completed run the following command to label the created nodes to be used in Buildben agents management process:
-ITER=1; for i in $(kubectl get nodes --no-headers | awk '{printf "%s ",$1}'); do kubectl label nodes "$i" number=$ITER; ((ITER++)); done
-Run the following command to create a dev namespace
-kubectl create namespace dev
+
+3. After the cluster creation was completed run the following command to label the created nodes to be used in Buildben agents management process
+
+`ITER=1; for i in $(kubectl get nodes --no-headers | awk '{printf "%s ",}'); do kubectl label nodes "$i" number=$ITER; ((ITER++)); done`
+
+4. Run the following command to create a `dev` namespace
+
+`kubectl create namespace dev`
+
 Download Buildben helm chart
 Create directory to store Buildben helm chart
 mkdir ~/buildben
