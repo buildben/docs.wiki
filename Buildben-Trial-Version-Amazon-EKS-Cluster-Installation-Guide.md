@@ -20,9 +20,9 @@ Appendix A describes in detail the required steps/commands/settings for each req
 
 # Buildben Trial Version EKS Cluster Installation
 
-1. Login to ec2 instance with executor admin user
+**1.** Login to ec2 instance with executor admin user
 
-2. Run the following command to create Amazon EKS cluster:
+**2.** Run the following command to create Amazon EKS cluster:
 
 `eksctl create cluster --name=buildben-eks --instance-types=m5.large --nodes-min=3 --nodes-max=3`
 
