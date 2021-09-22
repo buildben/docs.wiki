@@ -67,16 +67,6 @@ Even if the command is completed; the actual process can take several minutes un
 
   The expected output example: 
 
-`NAME                READY   STATUS    RESTARTS   AGE`
-`bb-agent-7678e02e   1/1     Running   0          65s`
-`bb-agent-7aede26e   1/1     Running   0          65s`
-`bb-agent-eb63b1fb   1/1     Running   0          65s`
-`bb-pg-0             1/1     Running   0          3m23s`
-`buildben-0          1/1     Running   0          3m23s`
-`buildben-minio-0    1/1     Running   0          3m23s`
-`buildben-minio-1    1/1     Running   0          3m23s`
-`buildben-minio-2    1/1     Running   0          3m23s`
-`buildben-minio-3    1/1     Running   0          3m23s`
 
   All pods are in **RUNNING** status.
 
