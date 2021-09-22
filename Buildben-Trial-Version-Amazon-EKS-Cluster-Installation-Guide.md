@@ -37,42 +37,67 @@ The process can take up to 15 mins.
 
 `kubectl create namespace dev`
 
-Download Buildben helm chart
-Create directory to store Buildben helm chart
-mkdir ~/buildben
-Change to new directory
-cd ~/buildben
-Pull the latest version of Buildben helm chart
-helm pull https://buildben.github.io/trials/buildben-0.0.1.tgz
-Unarchive the helm chart files
-tar -xvf buildben-0.0.1.tgz
-From the same directory, run the following command to install BuildBen helm chart
-helm upgrade --install -n dev buildben -f values.yaml .
+5. Download Buildben helm chart
+  5.1 Create directory to store Buildben helm chart
+
+  `mkdir ~/buildben`
+
+  5.2 Change to new directory
+
+  `cd ~/buildben`
+
+  5.3 Pull the latest version of Buildben helm chart
+
+  `helm pull https://buildben.github.io/trials/buildben-0.0.1.tgz`
+
+  5.4 Unarchive the helm chart files
+
+  `tar -xvf buildben-0.0.1.tgz`
+
+6. From the same directory, run the following command to install BuildBen helm chart
+
+`helm upgrade --install -n dev buildben -f values.yaml .`
+  
 Even if the command is completed; the actual process can take several minutes until all the services are up and running.
-Validate the process completion by the following command
-kubectl -n dev get pods
-The expected output example: 
-NAME                READY   STATUS    RESTARTS   AGE
-bb-agent-7678e02e   1/1     Running   0          65s
-bb-agent-7aede26e   1/1     Running   0          65s
-bb-agent-eb63b1fb   1/1     Running   0          65s
-bb-pg-0             1/1     Running   0          3m23s
-buildben-0          1/1     Running   0          3m23s
-buildben-minio-0    1/1     Running   0          3m23s
-buildben-minio-1    1/1     Running   0          3m23s
-buildben-minio-2    1/1     Running   0          3m23s
-buildben-minio-3    1/1     Running   0          3m23s
-All pods are in RUNNING status.
-Run the following command to get the Buildben backend link
-kubectl get svc -n dev | grep buildben-load-balancer | awk '{printf "http://%s:8080",$4}'
+
+7. Validate the process completion by the following command
+
+`kubectl -n dev get pods`
+
+  The expected output example: 
+
+`NAME                READY   STATUS    RESTARTS   AGE`
+`bb-agent-7678e02e   1/1     Running   0          65s`
+`bb-agent-7aede26e   1/1     Running   0          65s`
+`bb-agent-eb63b1fb   1/1     Running   0          65s`
+`bb-pg-0             1/1     Running   0          3m23s`
+`buildben-0          1/1     Running   0          3m23s`
+`buildben-minio-0    1/1     Running   0          3m23s`
+`buildben-minio-1    1/1     Running   0          3m23s`
+`buildben-minio-2    1/1     Running   0          3m23s`
+`buildben-minio-3    1/1     Running   0          3m23s`
+
+  All pods are in **RUNNING** status.
+
+8. Run the following command to get the Buildben backend link
+
+`kubectl get svc -n dev | grep buildben-load-balancer | awk '{printf "http://%s:8080",}'`
+
 The expected output example:
-axxxxx531ff9a194erggfg4566-4556677.eu-central-1.elb.amazonaws.com:8080
-Copy the printed link for future use.
-Run the following command to get the Buildben MinIO link
-kubectl get svc -n dev | grep 'buildben-minio ' | awk '{printf "http://%s:9000",$4}'
+
+`axxxxx531ff9a194erggfg4566-4556677.eu-central-1.elb.amazonaws.com:8080`
+
+**Copy the printed link for future use.**
+
+9. Run the following command to get the Buildben MinIO link
+
+`kubectl get svc -n dev | grep 'buildben-minio ' | awk '{printf "http://%s:9000",}'`
+
 The expected output example:
-44hfmdm123412csdfsdfsds-0090901.eu-central-1.elb.amazonaws.com:9000
-Copy the printed link for future use.
+
+`44hfmdm123412csdfsdfsds-0090901.eu-central-1.elb.amazonaws.com:9000`
+
+**Copy the printed link for future use.**
 
 
 
