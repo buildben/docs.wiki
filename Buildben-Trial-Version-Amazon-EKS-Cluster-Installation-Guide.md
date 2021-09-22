@@ -17,3 +17,56 @@ The following software is to be installed on the `ec2` instance:
 
 `aws-cli` on `ec2` insurance to be configured with executor admin user credentials.
 Appendix A describes in detail the required steps/commands/settings for each requirement.
+
+# Buildben Trial Version EKS Cluster Installation
+
+1. Login to ec2 instance with executor admin user
+2. Run the following command to create Amazon EKS cluster
+    eksctl create cluster --name=buildben-eks --instance-types=m5.large --nodes-min=3 --nodes-max=3
+The command will create an EKS cluster named buildben-eks in the default eu-central-1 region with 3 nodes of m5.large type.
+The process can take up to 15 mins.
+After the cluster creation was completed run the following command to label the created nodes to be used in Buildben agents management process:
+ITER=1; for i in $(kubectl get nodes --no-headers | awk '{printf "%s ",$1}'); do kubectl label nodes "$i" number=$ITER; ((ITER++)); done
+Run the following command to create a dev namespace
+kubectl create namespace dev
+Download Buildben helm chart
+Create directory to store Buildben helm chart
+mkdir ~/buildben
+Change to new directory
+cd ~/buildben
+Pull the latest version of Buildben helm chart
+helm pull https://buildben.github.io/trials/buildben-0.0.1.tgz
+Unarchive the helm chart files
+tar -xvf buildben-0.0.1.tgz
+From the same directory, run the following command to install BuildBen helm chart
+helm upgrade --install -n dev buildben -f values.yaml .
+Even if the command is completed; the actual process can take several minutes until all the services are up and running.
+Validate the process completion by the following command
+kubectl -n dev get pods
+The expected output example: 
+NAME                READY   STATUS    RESTARTS   AGE
+bb-agent-7678e02e   1/1     Running   0          65s
+bb-agent-7aede26e   1/1     Running   0          65s
+bb-agent-eb63b1fb   1/1     Running   0          65s
+bb-pg-0             1/1     Running   0          3m23s
+buildben-0          1/1     Running   0          3m23s
+buildben-minio-0    1/1     Running   0          3m23s
+buildben-minio-1    1/1     Running   0          3m23s
+buildben-minio-2    1/1     Running   0          3m23s
+buildben-minio-3    1/1     Running   0          3m23s
+All pods are in RUNNING status.
+Run the following command to get the Buildben backend link
+kubectl get svc -n dev | grep buildben-load-balancer | awk '{printf "http://%s:8080",$4}'
+The expected output example:
+axxxxx531ff9a194erggfg4566-4556677.eu-central-1.elb.amazonaws.com:8080
+Copy the printed link for future use.
+Run the following command to get the Buildben MinIO link
+kubectl get svc -n dev | grep 'buildben-minio ' | awk '{printf "http://%s:9000",$4}'
+The expected output example:
+44hfmdm123412csdfsdfsds-0090901.eu-central-1.elb.amazonaws.com:9000
+Copy the printed link for future use.
+
+
+
+
+
