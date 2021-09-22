@@ -29,38 +29,39 @@ Appendix A describes in detail the required steps/commands/settings for each req
 The command will create an EKS cluster named **buildben-eks** in the default `eu-central-1` region with 3 nodes of `m5.large` type.
 The process can take up to 15 mins.
 
-3. After the cluster creation was completed run the following command to label the created nodes to be used in Buildben agents management process
+**3.** After the cluster creation was completed run the following command to label the created nodes to be used in Buildben agents management process
 
 `ITER=1; for i in $(kubectl get nodes --no-headers | awk '{printf "%s ",}'); do kubectl label nodes "$i" number=$ITER; ((ITER++)); done`
 
-4. Run the following command to create a `dev` namespace
+**4.** Run the following command to create a `dev` namespace
 
 `kubectl create namespace dev`
 
-5. Download Buildben helm chart
-  5.1 Create directory to store Buildben helm chart
+**5.** Download Buildben helm chart
+
+  **5.1** Create directory to store Buildben helm chart
 
   `mkdir ~/buildben`
 
-  5.2 Change to new directory
+  **5.2** Change to new directory
 
   `cd ~/buildben`
 
-  5.3 Pull the latest version of Buildben helm chart
+  **5.3** Pull the latest version of Buildben helm chart
 
   `helm pull https://buildben.github.io/trials/buildben-0.0.1.tgz`
 
-  5.4 Unarchive the helm chart files
+  **5.4** Unarchive the helm chart files
 
   `tar -xvf buildben-0.0.1.tgz`
 
-6. From the same directory, run the following command to install BuildBen helm chart
+**6.** From the same directory, run the following command to install BuildBen helm chart
 
 `helm upgrade --install -n dev buildben -f values.yaml .`
   
 Even if the command is completed; the actual process can take several minutes until all the services are up and running.
 
-7. Validate the process completion by the following command
+**7.** Validate the process completion by the following command
 
 `kubectl -n dev get pods`
 
@@ -79,7 +80,7 @@ Even if the command is completed; the actual process can take several minutes un
 
   All pods are in **RUNNING** status.
 
-8. Run the following command to get the Buildben backend link
+**8.** Run the following command to get the Buildben backend link
 
 `kubectl get svc -n dev | grep buildben-load-balancer | awk '{printf "http://%s:8080",}'`
 
@@ -89,7 +90,7 @@ The expected output example:
 
 **Copy the printed link for future use.**
 
-9. Run the following command to get the Buildben MinIO link
+**9.** Run the following command to get the Buildben MinIO link
 
 `kubectl get svc -n dev | grep 'buildben-minio ' | awk '{printf "http://%s:9000",}'`
 
