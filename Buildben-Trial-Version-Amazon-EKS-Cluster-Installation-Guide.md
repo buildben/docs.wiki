@@ -24,7 +24,7 @@ Appendix A describes in detail the required steps/commands/settings for each req
 
 **2.** Run the following command to create Amazon EKS cluster:
 
-`eksctl create cluster --name=buildben-eks --instance-types=m5.large --nodes-min=3 --nodes-max=3`
+```eksctl create cluster --name=buildben-eks --instance-types=m5.large --nodes-min=3 --nodes-max=3```
 
 The command will create an EKS cluster named **buildben-eks** in the default `eu-central-1` region with 3 nodes of `m5.large` type.
 The process can take up to 15 mins.
