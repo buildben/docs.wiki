@@ -49,3 +49,5 @@ Optional, source code directory absolute location in case Buildben Jenkins agent
 **3.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
 
 ```./buildben mvn surefire:test --settings=settings.xml```
+
+**4.** [Jenkins pipeline example](https://raw.githubusercontent.com/buildben/docs/main/Jenkinsfile)
