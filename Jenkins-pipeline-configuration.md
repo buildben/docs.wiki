@@ -24,8 +24,9 @@ Optional, source code directory absolute location in case Buildben Jenkins agent
 
 **2.** Download Buildben Jenkins agent and apply the execute permissions to it
 
-```curl https://buildben-repo.s3.eu-central-1.amazonaws.com/agent -o buildben
-chmod +x buildben```
+```curl https://buildben-repo.s3.eu-central-1.amazonaws.com/agent -o buildben```
+
+```chmod +x buildben```
 
 **3.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
 
