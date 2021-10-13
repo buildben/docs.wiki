@@ -3,9 +3,11 @@ To use the Buildben platform from within the Jenkins pipeline, need:
 **1.** Supply the following environment variables at the upper level
 
 * BUILDBEN_HOST_URL
+
 Required,  Buildben backend link, copied in step #8 of the Buildben Trial Version EKS Cluster Installation section
+
 Example:
-http://axxxxx531ff9a194eggfg4566-4556677.eu-central-1.elb.amazonaws.com:8080
+```http://axxxxx531ff9a194eggfg4566-4556677.eu-central-1.elb.amazonaws.com:8080```
 
 1. * 1. BUILDBEN_S3_REGION
 1. * 1. Required, "eu-central-1". Value to be changed in case the different region is used.
