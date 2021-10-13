@@ -1,5 +1,5 @@
 pipeline {
-    agent any
+  agent any
     environment {
         BUILDBEN_HOST_URL = 'http://axxxxx531ff9a194eggfg4566-4556677.eu-central-1.elb.amazonaws.com:8080'
         BUILDBEN_S3_REGION = 'eu-central-1'
