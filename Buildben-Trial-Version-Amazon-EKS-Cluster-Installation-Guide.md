@@ -16,7 +16,7 @@ The following software is to be installed on the `ec2` instance:
 * `helm`
 
 `aws-cli` on `ec2` insurance to be configured with executor admin user credentials.
-Appendix A describes in detail the required steps/commands/settings for each requirement.
+[Appendix A](https://github.com/buildben/docs/wiki/Appendix-A) describes in detail the required steps/commands/settings for each requirement.
 
 > # Buildben Trial Version EKS Cluster Installation
 
