@@ -1,5 +1,5 @@
 To use the Buildben platform from within the Jenkins pipeline, need:
-Supply the following environment variables at the upper level
+**1.** Supply the following environment variables at the upper level
 BUILDBEN_HOST_URL
 Required,  Buildben backend link, copied in step #8 of the Buildben Trial Version EKS Cluster Installation section
 Example:
@@ -20,8 +20,8 @@ BUILDBEN_SKIP_UNITS
 Optional can be populated with a comma-separated list of test classes to be skipped during execution. Please contact Buildben support for each technology requirement.
 SOURCES_DIR
 Optional, source code directory absolute location in case Buildben Jenkins agent was not downloaded and put inside the project source code directory itself.
-Download Buildben Jenkins agent and apply the execute permissions to it
+**2.** Download Buildben Jenkins agent and apply the execute permissions to it
 curl https://buildben-repo.s3.eu-central-1.amazonaws.com/agent -o buildben
 chmod +x buildben
-Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
+**3.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
 ./buildben mvn surefire:test --settings=settings.xml
