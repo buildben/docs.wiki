@@ -20,6 +20,8 @@ The following software is to be installed on the `ec2` instance:
 
 > # Buildben Trial Version EKS Cluster Installation
 
+## EKS Cluster Setup
+
 **1.** Login to ec2 instance with executor admin user
 
 **2.** Run the following command to create Amazon EKS cluster:
@@ -37,58 +39,62 @@ The process can take up to 15 mins.
 
 `kubectl create namespace dev`
 
-**5.** Download Buildben helm chart
+## Download BuildBen helm chart
+**1.** Create directory to store BuildBen helm chart
 
-  **5.1** Create directory to store Buildben helm chart
+`mkdir ~/buildben`
 
-  `mkdir ~/buildben`
+**2.** Change to new directory
 
-  **5.2** Change to new directory
+`cd ~/buildben`
 
-  `cd ~/buildben`
+**3.** Download the latest BuildBen helm chart
 
-  **5.3** Pull the latest version of Buildben helm chart
+`curl https://buildben-trial.s3.eu-central-1.amazonaws.com/helm_charts/buildben-helm-latest.tar.gz`
 
-  `helm pull https://buildben.github.io/trials/buildben-0.0.1.tgz`
+**4.** Unarchive the helm chart files
 
-  **5.4** Unarchive the helm chart files
+`tar -xvf buildben-helm-latest.tgz`
 
-  `tar -xvf buildben-0.0.1.tgz`
+## Edit BuildBen helm chart values.yaml file
 
-**6.** From the same directory, run the following command to install BuildBen helm chart
+**1.** Open `~/buildben/values.yaml` file for editing
 
-`helm upgrade --install -n dev buildben -f values.yaml .`
-  
-Even if the command is completed; the actual process can take several minutes until all the services are up and running.
+**2.** For `BUILDBEN_LICENSE_KEY` key provide the value received from BuildBen support
 
-**7.** Validate the process completion by the following command
+## Deploy BuildBen helm chart
 
-`kubectl -n dev get pods`
+**1.** From the same directory, run the following command to install BuildBen helm chart
 
-  The expected output example: 
+`helm upgrade --install -n <k8s_namespace_name> buildben -f values.yaml .`
+
+**2.** Validate the process completion by the following command
+
+`kubectl -n <k8s_namespace_name> get pods`
+
+The expected output example: all pods are in `RUNNING` status.
+
+## Post deployment steps
+
+**1.** Run the following command to get the BuildBen backend link
+
+`kubectl get svc -n <k8s_namespace_name> | grep 'buildben-backend ' | awk '{printf "http://%s:8080",}'`
+
+Copy the printed link to be used in section [Usage Steps](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts#usage-steps), step #3.a of the [Using BuildBen Agent in CI/CD Scripts](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts) document (`BUILDBEN_HOST_URL` environment variable value).
 
 
-  All pods are in **RUNNING** status.
+**2.** Run the following command to get the BuildBen MinIO cluster link
 
-**8.** Run the following command to get the Buildben backend link
+`kubectl get svc -n <k8s_namespace_name> | grep 'buildben-minio ' | awk '{printf "http://%s:9000",}'`
 
-`kubectl get svc -n dev | grep buildben-load-balancer | awk '{printf "http://%s:8080",}'`
+Copy the printed link to be used in section [Usage Steps](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts#usage-steps), step #3.b of the [Using BuildBen Agent in CI/CD Scripts](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts) document (`BUILDBEN_MINIO_URL` environment variable value).
 
-The expected output example:
 
-`axxxxx531ff9a194erggfg4566-4556677.eu-central-1.elb.amazonaws.com:8080`
+**3.** Run the following command to get the link to BuildBen agent used in CI platforms
 
-**Copy the printed link for future use.**
+`kubectl get svc -n <k8s_namespace_name> | grep 'bb-init-agent ' | awk '{printf "http://%s:8081",}'`
 
-**9.** Run the following command to get the Buildben MinIO link
-
-`kubectl get svc -n dev | grep 'buildben-minio ' | awk '{printf "http://%s:9000",}'`
-
-The expected output example:
-
-`44hfmdm123412csdfsdfsds-0090901.eu-central-1.elb.amazonaws.com:9000`
-
-**Copy the printed link for future use.**
+Copy the printed link to be used in section [Usage Steps](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts#usage-steps)", step #1 of the [Using BuildBen Agent in CI/CD Scripts](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts) document (replace `<BUILDBEN_CI_AGENT_URL>` placeholder).
 
 
 
