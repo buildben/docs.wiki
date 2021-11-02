@@ -7,7 +7,7 @@ The assumption is that the customer will use its own [s3](https://aws.amazon.com
 
 **1.** Open `~/buildben/values.yaml` file for editing
 
-**2.** In B`ackend configuration` section find `env` entry
+**2.** In `Backend configuration` section find `env` entry
 
 **3**. Uncomment lines for the following parameters:
 
