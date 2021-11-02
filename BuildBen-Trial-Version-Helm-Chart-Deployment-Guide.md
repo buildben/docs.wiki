@@ -5,16 +5,16 @@ The installation requires management access to the K8S cluster and a dedicated n
 
 **BuildBen Trial Version is limited to a maximum of 3 parallel execution processes.**
 
-Buildben Trial Version EKS cluster consists of backend service, PostgreSQL database, MinIO cluster, and 3 worker agents (depending on customer request).
+BuildBen Trial Version EKS cluster consists of backend service, PostgreSQL database, MinIO cluster, and 3 worker agents (depending on customer request).
 
-# Buildben Trial Version Helm Chart Deployment
+# BuildBen Trial Version Helm Chart Deployment
 ## Prerequisites
 In case the customer will allocate BuildBen worker agents in the same K8S cluster, run the following command to label the cluster's nodes to be used in Buildben agents management process:
 
 `ITER=1; for i in $(kubectl get nodes --no-headers | awk '{printf "%s ",}'); do kubectl label nodes "$i" number=$ITER; ((ITER++)); done`
 
-## Download Buildben helm chart
-**1.** Create directory to store Buildben helm chart
+## Download BuildBen helm chart
+**1.** Create directory to store BuildBen helm chart
 
 `mkdir ~/buildben`
 
@@ -30,13 +30,13 @@ In case the customer will allocate BuildBen worker agents in the same K8S cluste
 
 `tar -xvf buildben-helm-latest.tgz`
 
-## Edit Buildben helm chart values.yaml file
+## Edit BuildBen helm chart values.yaml file
 
 **1.** Open `~/buildben/values.yaml` file for editing
 
 **2.** For `BUILDBEN_LICENSE_KEY` key provide the value received from BuildBen support
 
-## Deploy Buildben helm chart
+## Deploy BuildBen helm chart
 
 **1.** From the same directory, run the following command to install BuildBen helm chart
 
@@ -50,22 +50,22 @@ The expected output example: all pods are in `RUNNING` status.
 
 ## Post deployment steps
 
-**1.** Run the following command to get the Buildben backend link
+**1.** Run the following command to get the BuildBen backend link
 
 `kubectl get svc -n <k8s_namespace_name> | grep 'buildben-backend ' | awk '{printf "http://%s:8080",}'`
 
-Copy the printed link to be used in section [Usage Steps](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts#usage-steps), step #3.a of the [Using Buildben Agent in CI/CD Scripts](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts) document (`BUILDBEN_HOST_URL` environment variable value).
+Copy the printed link to be used in section [Usage Steps](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts#usage-steps), step #3.a of the [Using BuildBen Agent in CI/CD Scripts](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts) document (`BUILDBEN_HOST_URL` environment variable value).
 
 
-**2.** Run the following command to get the Buildben MinIO cluster link
+**2.** Run the following command to get the BuildBen MinIO cluster link
 
 `kubectl get svc -n <k8s_namespace_name> | grep 'buildben-minio ' | awk '{printf "http://%s:9000",}'`
 
-Copy the printed link to be used in section [Usage Steps](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts#usage-steps), step #3.b of the [Using Buildben Agent in CI/CD Scripts](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts) document (`BUILDBEN_MINIO_URL` environment variable value).
+Copy the printed link to be used in section [Usage Steps](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts#usage-steps), step #3.b of the [Using BuildBen Agent in CI/CD Scripts](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts) document (`BUILDBEN_MINIO_URL` environment variable value).
 
 
-**3.** Run the following command to get the link to Buildben agent used in CI platforms
+**3.** Run the following command to get the link to BuildBen agent used in CI platforms
 
 `kubectl get svc -n <k8s_namespace_name> | grep 'bb-init-agent ' | awk '{printf "http://%s:8081",}'`
 
-Copy the printed link to be used in section [Usage Steps](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts#usage-steps)", step #1 of the [Using Buildben Agent in CI/CD Scripts](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts) document (replace `<BUILDBEN_CI_AGENT_URL>` placeholder).
+Copy the printed link to be used in section [Usage Steps](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts#usage-steps)", step #1 of the [Using BuildBen Agent in CI/CD Scripts](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts) document (replace `<BUILDBEN_CI_AGENT_URL>` placeholder).
