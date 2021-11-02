@@ -28,7 +28,7 @@ In case the customer will allocate BuildBen worker agents in the same K8S cluste
 
 **4.** Unarchive the helm chart files
 
-`tar -xvf buildben-helm-latest.tgz`
+`tar -xvf buildben-helm-latest.tar.gz`
 
 ## Edit BuildBen helm chart values.yaml file
 
