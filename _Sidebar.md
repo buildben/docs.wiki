@@ -1,6 +1,6 @@
 [Home](https://github.com/buildben/docs/wiki)
 
-[Buildben Trial Version Amazon EKS Cluster Installation Guide](https://github.com/buildben/docs/wiki/Buildben-Trial-Version-Amazon-EKS-Cluster-Installation-Guide)
+[BuildBen Trial Version Amazon EKS Cluster Installation Guide](https://github.com/buildben/docs/wiki/Buildben-Trial-Version-Amazon-EKS-Cluster-Installation-Guide)
 
 [Jenkins pipeline configuration](https://github.com/buildben/docs/wiki/Jenkins-pipeline-configuration)
 
