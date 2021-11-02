@@ -1,4 +1,4 @@
-# Introduction
+> # Introduction
 The document's purpose is to provide the step-by-step guide for BuildBen trial version helm hart deployment on ready K8S clusters.
 
 The installation requires management access to the K8S cluster and a dedicated namespace.
@@ -7,7 +7,7 @@ The installation requires management access to the K8S cluster and a dedicated n
 
 BuildBen Trial Version EKS cluster consists of backend service, PostgreSQL database, MinIO cluster, and 3 worker agents (depending on customer request).
 
-# BuildBen Trial Version Helm Chart Deployment
+> # BuildBen Trial Version Helm Chart Deployment
 ## Prerequisites
 In case the customer will allocate BuildBen worker agents in the same K8S cluster, run the following command to label the cluster's nodes to be used in Buildben agents management process:
 
