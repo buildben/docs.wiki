@@ -11,11 +11,11 @@ The assumption is that the customer will use its own [s3](https://aws.amazon.com
 
 **3**. Uncomment lines for the following parameters:
 
-`BUILDBEN_SETUP_TYPE`
+* `BUILDBEN_SETUP_TYPE`
 
-`BUILDBEN_DB`
+* `BUILDBEN_DB`
 
-`BUILDBEN_NOT_CREATE_BUCKETS`
+* `BUILDBEN_NOT_CREATE_BUCKETS`
 
 
 
