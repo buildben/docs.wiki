@@ -1,4 +1,4 @@
-`Introduction`
+# Introduction
 The document's purpose is to provide the step-by-step guide for BuildBen trial version helm hart deployment on ready K8S clusters.
 
 The installation requires management access to the K8S cluster and a dedicated namespace.
