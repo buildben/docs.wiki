@@ -1,5 +1,5 @@
 > # Introduction
-The document's purpose is to provide the step-by-step guide for BuildBen helm chart configuration to be deployed in [`minikube`](https://minikube.sigs.k8s.io/).
+The document's purpose is to provide the step-by-step guide for BuildBen helm chart configuration for [`minikube`](https://minikube.sigs.k8s.io/).
 
 The assumption is that the customer will use its own [s3](https://aws.amazon.com/s3/) storage for jobs artifacts.
 
@@ -7,7 +7,7 @@ The assumption is that the customer will use its own [s3](https://aws.amazon.com
 
 **1.** Open `~/buildben/values.yaml` file for editing
 
-**2.** For `BUILDBEN_LICENSE_KEY` key provide the value received from BuildBen support
+**2.** Set value for the key `BUILDBEN_LICENSE_KEY` received from BuildBen support
 
 **3.** In `Backend configuration` section find `env` entry
 
@@ -39,7 +39,7 @@ Your aws SECRET_ACCESS_KEY
 
 * `BUILDBEN_MINIO_URL`
 
-Your aws URL
+Your AWS URL
 
 **4.** In `Minio configuration` section find `minio` entry
 
