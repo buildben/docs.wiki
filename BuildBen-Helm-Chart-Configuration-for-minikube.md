@@ -9,19 +9,14 @@ The assumption is that the customer will use its own [s3](https://aws.amazon.com
 
 **2.** In B`ackend configuration` section find `env` entry
 
-**3**. Uncomment lines
+**3**. Uncomment lines for the following parameters:
 
-`- name: BUILDBEN_SETUP_TYPE`
+`BUILDBEN_SETUP_TYPE`
 
-`value: "STANDALONE"`
+`BUILDBEN_DB`
 
-`- name: BUILDBEN_DB`
+`BUILDBEN_NOT_CREATE_BUCKETS`
 
-`value: "host=bb-pg port=5432 user=buildben password=buildben dbname=buildben sslmode=disable application_name=buildben_backend connect_timeout=5"`
-
-`- name: BUILDBEN_NOT_CREATE_BUCKETS`
-
-`value: OK`
 
 
 
