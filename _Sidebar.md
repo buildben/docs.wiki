@@ -10,6 +10,6 @@
 
 [BuildBen Trial Version Amazon EKS Cluster Installation Guide](https://github.com/buildben/docs/wiki/Buildben-Trial-Version-Amazon-EKS-Cluster-Installation-Guide)
 
-[Jenkins Pipeline Configuration](https://github.com/buildben/docs/wiki/Jenkins-pipeline-configuration)
+[CI/CD Pipeline Configuration](https://github.com/buildben/docs/wiki/CI-CD-Pipeline-Configuration)
 
 
