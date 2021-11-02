@@ -1,7 +1,7 @@
 # Introduction
 The document's purpose is to provide the step-by-step guide for using Buildben Agent in CI/CD scripts.
 
-For special requirements for Jenkins pipeline scripting, please refer to Using Buildben Agent in Jenkins Pipelines document. 
+For special requirements for Jenkins pipeline scripting, please refer to [Jenkins pipeline configuration](https://github.com/buildben/docs/wiki/Jenkins-pipeline-configuration) document. 
 
 The assumption is that BuildBen was deployed in the customer's K8S cluster in the dedicated namespace as described in the Buildben Trial Version Helm Chart Deployment Guide document; and the information described in the Post deployment steps section of this document is available.
 
