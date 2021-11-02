@@ -16,36 +16,47 @@ The assumption is that BuildBen was deployed in the customer's K8S cluster in th
 **3.** Set the following environment variables
 
 * BUILDBEN_HOST_URL
+
 Required,  Buildben backend link from "Post deployment steps" section, step #1 of the Buildben Trial Version Helm Chart Deployment Guide document.
 
 * BUILDBEN_MINIO_URL
+
 Required,  Buildben MinIO link from "Post deployment steps" section, step #2 of the Buildben Trial Version Helm Chart Deployment Guide document.
 
 * BUILDBEN_S3_REGION = "eu-central-1"
+
 Required
 
 * BUILDBEN_S3_BUCKET_NAME = "buildben-repo"
+
 Required
 
 * BUILDBEN_S3_ACCESS_KEY_ID = "buildben"
+
 Required
 
 * BUILDBEN_S3_SECRET_ACCESS_KEY = "buildben"
+
 Required
 
 * JOB_NAME
+
 Required. CI/CD job/project name
  
 * BRANCH_NAME
+
 Required. Used in the job SCM branch name.
 
 * BUILDBEN_SKIP_UNITS
+
 Optional can be populated with a comma-separated list of test classes to be skipped during execution. Please contact Buildben support for each technology requirement.
 
 * SOURCES_DIR
+
 Optional, source code directory absolute location in case Buildben CI agent was not downloaded and put inside the project source code directory itself.
 
 **4.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
+
 `./buildben mvn surefire:test --settings=settings.xml`
 `./buildben npx playwright test`
 etc.
