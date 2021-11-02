@@ -23,13 +23,23 @@ The assumption is that the customer will use its own [s3](https://aws.amazon.com
 
 * `BUILDBEN_S3_REGION`
 
+Your s3 bucket region location
+
 * `BUILDBEN_S3_BUCKET_NAME`
+
+Your s3 bucket name
 
 * `BUILDBEN_S3_ACCESS_KEY_ID`
 
+Your aws ACCESS_KEY_ID
+
 * `BUILDBEN_S3_SECRET_ACCESS_KEY`
 
+Your aws SECRET_ACCESS_KEY
+
 * `BUILDBEN_MINIO_URL`
+
+Your aws URL
 
 **4.** In `Minio configuration` section find `minio` entry
 
