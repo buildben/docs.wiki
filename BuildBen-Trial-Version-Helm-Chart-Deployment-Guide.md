@@ -24,7 +24,7 @@ In case the customer will allocate BuildBen worker agents in the same K8S cluste
 
 **3.** Download the latest BuildBen helm chart
 
-`curl https://buildben-trial.s3.eu-central-1.amazonaws.com/helm_charts/buildben-helm-latest.tar.gz`
+`curl https://buildben-trial.s3.eu-central-1.amazonaws.com/helm_charts/buildben-helm-latest.tar.gz -o buildben-helm-latest.tar.gz`
 
 **4.** Unarchive the helm chart files
 
