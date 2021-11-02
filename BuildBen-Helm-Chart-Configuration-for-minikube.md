@@ -12,10 +12,15 @@ The assumption is that the customer will use its own [s3](https://aws.amazon.com
 **3**. Uncomment lines
 
 `- name: BUILDBEN_SETUP_TYPE`
+
 `value: "STANDALONE"`
+
 `- name: BUILDBEN_DB`
+
 `value: "host=bb-pg port=5432 user=buildben password=buildben dbname=buildben sslmode=disable application_name=buildben_backend connect_timeout=5"`
+
 `- name: BUILDBEN_NOT_CREATE_BUCKETS`
+
 `value: OK`
 
 
