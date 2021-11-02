@@ -9,6 +9,7 @@ The assumption is that BuildBen worker agent will be deployed on machines runnin
 `curl https://buildben-trial.s3.eu-central-1.amazonaws.com/worker_agents/worker_agent_stable_latest -o buildben`
 
 **2.** Modify the execution permission of the downloaded file
+
 `chmod +x buildben`
 
 **3.** Set the following environment variables
