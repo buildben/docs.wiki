@@ -1,38 +1,27 @@
 > # Introduction
 The document's purpose is to provide the step-by-step guide for BuildBen helm chart configuration to be deployed in [`minikube`](https://minikube.sigs.k8s.io/).
 
-The installation requires management access to the K8S cluster and a dedicated namespace.
+The assumption is that the customer will use its own [s3](https://aws.amazon.com/s3/) storage for jobs artifacts.
 
-**BuildBen Trial Version is limited to a maximum of 3 parallel execution processes.**
-
-BuildBen Trial Version EKS cluster consists of backend service, PostgreSQL database, MinIO cluster, and 3 worker agents (depending on customer request).
-
-> # BuildBen Trial Version Helm Chart Deployment
-## Prerequisites
-In case the customer will allocate BuildBen worker agents in the same K8S cluster, run the following command to label the cluster's nodes to be used in Buildben agents management process:
-
-`ITER=1; for i in $(kubectl get nodes --no-headers | awk '{printf "%s ",}'); do kubectl label nodes "$i" number=$ITER; ((ITER++)); done`
-
-## Download BuildBen helm chart
-**1.** Create directory to store BuildBen helm chart
-
-`mkdir ~/buildben`
-
-**2.** Change to new directory
-
-`cd ~/buildben`
-
-**3.** Download the latest BuildBen helm chart
-
-`curl https://buildben-trial.s3.eu-central-1.amazonaws.com/helm_charts/buildben-helm-latest.tar.gz`
-
-**4.** Unarchive the helm chart files
-
-`tar -xvf buildben-helm-latest.tgz`
-
-## Edit BuildBen helm chart values.yaml file
+> # Helm Chart Configurations
 
 **1.** Open `~/buildben/values.yaml` file for editing
+
+**2.** In B`ackend configuration` section find `env` entry
+
+**3**. Uncomment lines
+
+`- name: BUILDBEN_SETUP_TYPE`
+`value: "STANDALONE"`
+`- name: BUILDBEN_DB`
+`value: "host=bb-pg port=5432 user=buildben password=buildben dbname=buildben sslmode=disable application_name=buildben_backend connect_timeout=5"`
+`- name: BUILDBEN_NOT_CREATE_BUCKETS`
+`value: OK`
+
+
+
+
+
 
 **2.** For `BUILDBEN_LICENSE_KEY` key provide the value received from BuildBen support
 
