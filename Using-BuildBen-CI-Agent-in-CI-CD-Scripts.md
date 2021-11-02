@@ -23,19 +23,19 @@ Required,  Buildben backend link from "Post deployment steps" section, step #1 o
 
 Required,  Buildben MinIO link from "Post deployment steps" section, step #2 of the Buildben Trial Version Helm Chart Deployment Guide document.
 
-* BUILDBEN_S3_REGION = "eu-central-1"
+* BUILDBEN_S3_REGION = `"eu-central-1"`
 
 Required
 
-* BUILDBEN_S3_BUCKET_NAME = "buildben-repo"
+* BUILDBEN_S3_BUCKET_NAME = `"buildben-repo"`
 
 Required
 
-* BUILDBEN_S3_ACCESS_KEY_ID = "buildben"
+* BUILDBEN_S3_ACCESS_KEY_ID = `"buildben"`
 
 Required
 
-* BUILDBEN_S3_SECRET_ACCESS_KEY = "buildben"
+* BUILDBEN_S3_SECRET_ACCESS_KEY = `"buildben"`
 
 Required
 
