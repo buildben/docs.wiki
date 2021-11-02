@@ -6,53 +6,46 @@ For special requirements for Jenkins pipeline scripting, please refer to Using B
 The assumption is that BuildBen was deployed in the customer's K8S cluster in the dedicated namespace as described in the Buildben Trial Version Helm Chart Deployment Guide document; and the information described in the Post deployment steps section of this document is available.
 
 # Usage Steps
-1. Download the latest Buildben CI agent. Use the link to BuildBen CI agent link from "Post deployment steps" section, step #3 of the Buildben Trial Version Helm Chart Deployment Guide document.
+**1.** Download the latest Buildben CI agent. Use the link to BuildBen CI agent link from "Post deployment steps" section, step #3 of the Buildben Trial Version Helm Chart Deployment Guide document.
 
 `curl <BUILDBEN_CI_AGENT_URL>/ci_agent_stable_latest -o buildben`
 
-2. Modify the execution permission of the downloaded file
+**2.** Modify the execution permission of the downloaded file
 `chmod +x buildben`
 
-3. Set the following environment variables
-BUILDBEN_HOST_URL
-Required,  Buildben backend link from "Post deployment steps" section, step #1 of the "Buildben Trial Version Helm Chart Deployment Guide" document.
+**3.** Set the following environment variables
 
+* BUILDBEN_HOST_URL
+Required,  Buildben backend link from "Post deployment steps" section, step #1 of the Buildben Trial Version Helm Chart Deployment Guide document.
 
-BUILDBEN_MINIO_URL
-Required,  Buildben MinIO link from "Post deployment steps" section, step #2 of the "Buildben Trial Version Helm Chart Deployment Guide" document.
+* BUILDBEN_MINIO_URL
+Required,  Buildben MinIO link from "Post deployment steps" section, step #2 of the Buildben Trial Version Helm Chart Deployment Guide document.
 
-
-BUILDBEN_S3_REGION = "eu-central-1"
+* BUILDBEN_S3_REGION = "eu-central-1"
 Required
 
-
-BUILDBEN_S3_BUCKET_NAME = "buildben-repo"
+* BUILDBEN_S3_BUCKET_NAME = "buildben-repo"
 Required
 
-
-BUILDBEN_S3_ACCESS_KEY_ID = "buildben"
+* BUILDBEN_S3_ACCESS_KEY_ID = "buildben"
 Required
 
-
-BUILDBEN_S3_SECRET_ACCESS_KEY = "buildben"
+* BUILDBEN_S3_SECRET_ACCESS_KEY = "buildben"
 Required
 
-
-JOB_NAME
+* JOB_NAME
 Required. CI/CD job/project name
  
-BRANCH_NAME
+* BRANCH_NAME
 Required. Used in the job SCM branch name.
 
-
-BUILDBEN_SKIP_UNITS
+* BUILDBEN_SKIP_UNITS
 Optional can be populated with a comma-separated list of test classes to be skipped during execution. Please contact Buildben support for each technology requirement.
 
-
-SOURCES_DIR
+* SOURCES_DIR
 Optional, source code directory absolute location in case Buildben CI agent was not downloaded and put inside the project source code directory itself.
 
-Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
-./buildben mvn surefire:test --settings=settings.xml
-./buildben npx playwright test
+**4.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
+`./buildben mvn surefire:test --settings=settings.xml`
+`./buildben npx playwright test`
 etc.
