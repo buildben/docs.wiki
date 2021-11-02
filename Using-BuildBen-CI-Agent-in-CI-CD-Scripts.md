@@ -8,7 +8,7 @@ The assumption is that BuildBen was deployed in the customer's K8S cluster in th
 > # Usage Steps
 **1.** Download the latest BuildBen CI agent. Use the link to BuildBen CI agent link from [Post deployment](https://github.com/buildben/docs/wiki/BuildBen-Trial-Version-Helm-Chart-Deployment-Guide#post-deployment-steps) section, step #3 of the [Buildben Trial Version Helm Chart Deployment Guide](https://github.com/buildben/docs/wiki/BuildBen-Trial-Version-Helm-Chart-Deployment-Guide) document.
 
-`curl <BUILDBEN_CI_AGENT_URL>/ci_agent_stable_latest -o buildben`
+`curl <BUILDBEN_CI_AGENT_URL>/executable -o buildben`
 
 **2.** Modify the execution permission of the downloaded file
 `chmod +x buildben`
