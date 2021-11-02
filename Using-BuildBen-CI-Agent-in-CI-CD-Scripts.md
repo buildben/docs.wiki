@@ -55,7 +55,7 @@ Optional can be populated with a comma-separated list of test classes to be skip
 
 Optional, source code directory absolute location in case Buildben CI agent was not downloaded and put inside the project source code directory itself.
 
-**4.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
+**4.** Prefix the regular commands used for tests/compilation execution with `buildben` executable agent name.
 
 `./buildben mvn surefire:test --settings=settings.xml`
 
