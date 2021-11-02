@@ -11,6 +11,7 @@ The assumption is that BuildBen was deployed in the customer's K8S cluster in th
 `curl <BUILDBEN_CI_AGENT_URL>/executable -o buildben`
 
 **2.** Modify the execution permission of the downloaded file
+
 `chmod +x buildben`
 
 **3.** Set the following environment variables
