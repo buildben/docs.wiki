@@ -54,18 +54,18 @@ The expected output example: all pods are in `RUNNING` status.
 
 `kubectl get svc -n <k8s_namespace_name> | grep 'buildben-backend ' | awk '{printf "http://%s:8080",}'`
 
-Copy the printed link to be used in section "Usage Steps", step #3.a of the "Using Buildben Agent in CI/CD Scripts" document (`BUILDBEN_HOST_URL` environment variable value).
+Copy the printed link to be used in section [Usage Steps](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts#usage-steps), step #3.a of the [Using Buildben Agent in CI/CD Scripts](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts) document (`BUILDBEN_HOST_URL` environment variable value).
 
 
 **2.** Run the following command to get the Buildben MinIO cluster link
 
 `kubectl get svc -n <k8s_namespace_name> | grep 'buildben-minio ' | awk '{printf "http://%s:9000",}'`
 
-Copy the printed link to be used in section "Usage Steps", step #3.b of the "Using Buildben Agent in CI/CD Scripts" document (`BUILDBEN_MINIO_URL` environment variable value).
+Copy the printed link to be used in section [Usage Steps](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts#usage-steps), step #3.b of the [Using Buildben Agent in CI/CD Scripts](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts) document (`BUILDBEN_MINIO_URL` environment variable value).
 
 
 **3.** Run the following command to get the link to Buildben agent used in CI platforms
 
 `kubectl get svc -n <k8s_namespace_name> | grep 'bb-init-agent ' | awk '{printf "http://%s:8081",}'`
 
-Copy the printed link to be used in section "Usage Steps", step #1 of the "Using Buildben Agent in CI/CD Scripts" document (replace `<BUILDBEN_CI_AGENT_URL>` placeholder).
+Copy the printed link to be used in section [Usage Steps](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts#usage-steps)", step #1 of the [Using Buildben Agent in CI/CD Scripts](https://github.com/buildben/docs/wiki/Using-BuildBen-CI-Agent-in-CI-CD-Scripts) document (replace `<BUILDBEN_CI_AGENT_URL>` placeholder).
