@@ -64,7 +64,7 @@ Example:
 
 [These primary images can be chosen from here](https://circleci.com/developer/images)
 
-After choosing the primary image, the image-tag can be changed from the next opened window.
+After choosing the primary image, the image-tag can be changed with tags from the next opened window.
 
 There's an option to add more images under the primary image as "service images" for services within the primary container
 
