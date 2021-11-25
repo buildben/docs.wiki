@@ -48,13 +48,6 @@ Optional, can be populated with a comma-separated list of test classes to be ski
 
 Optional, source code directory absolute location in case Buildben agent was not downloaded and put inside the project source code directory itself.
 
-Example for placement:
-
-```parameters:
-     BUILDBEN_HOST_URL:
-     type: string
-     default: "value"```
-
 **4.** Choose an execution environment in which the job will run
 
 Example:
