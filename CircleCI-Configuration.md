@@ -10,7 +10,7 @@ Example:
 
 ```version: 2.1```
 
-**4.** Supply the following environment variables at the upper level (parameters - see syntax at the example at **11**)
+**4.** Supply the following environment variables at the upper level (parameters - see syntax example at **11**)
 
 * BUILDBEN_HOST_URL
 
