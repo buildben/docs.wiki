@@ -21,6 +21,7 @@ Example:
 ```- image: cimg/python:3.8.0```
 
 [These primary images can be chosen from here](https://circleci.com/developer/images)
+
 After choosing the image, choose the image from the next opened window.
 
 There's an option to add more images under the primary image as "service images" for services within the primary container
