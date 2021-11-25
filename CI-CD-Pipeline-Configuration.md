@@ -1,6 +1,14 @@
-To use the Buildben platform from within the Jenkins pipeline, need:
+To use the Buildben platform with CircleCI pipeline, need:
 
-**1.** Supply the following environment variables at the upper level
+**1.** Create ".circleci/config.yml" folder at the base repository to insert the following
+
+**2.** Indicate the CircleCI platform version
+
+Example:
+
+```version: 2.1```
+
+**3.** Supply the following environment variables at the upper level
 
 * BUILDBEN_HOST_URL
 
@@ -38,16 +46,16 @@ Optional, can be populated with a comma-separated list of test classes to be ski
 
 * SOURCES_DIR
 
-Optional, source code directory absolute location in case Buildben Jenkins agent was not downloaded and put inside the project source code directory itself.
+Optional, source code directory absolute location in case Buildben agent was not downloaded and put inside the project source code directory itself.
 
-**2.** Download Buildben Jenkins agent and apply the execute permissions to it
+**4.** Download Buildben agent and apply the execute permissions to it
 
 ```curl https://buildben-repo.s3.eu-central-1.amazonaws.com/agent -o buildben```
 
 ```chmod +x buildben```
 
-**3.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
+**5.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
 
 ```./buildben mvn surefire:test --settings=settings.xml```
 
-**4.** [Jenkins pipeline example](https://raw.githubusercontent.com/buildben/docs/main/Jenkinsfile)
+**6.** [CircleCI pipeline example](https://raw.githubusercontent.com/buildben/docs/main/Jenkinsfile)
