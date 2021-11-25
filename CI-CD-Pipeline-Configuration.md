@@ -8,29 +8,7 @@ Example:
 
 ```version: 2.1```
 
-**3.** Choose an execution environment in which the job will run
-
-Example:
-
-```docker:```
-
-**4.** Choose the **first** image which will be the primary container (where all execution occures)
-
-Example:
-
-```- image: cimg/python:3.8.0```
-
-[These primary images can be chosen from here](https://circleci.com/developer/images)
-
-After choosing the primary image, choose the image-tag from the next opened window.
-
-There's an option to add more images under the primary image as "service images" for services within the primary container
-
-Example:
-
-```- image: circleci/postgres:9.6.5-alpine-ram```
-
-**5.** Supply the following environment variables at the upper level
+**3.** Supply the following environment variables at the upper level
 
 * BUILDBEN_HOST_URL
 
@@ -69,6 +47,28 @@ Optional, can be populated with a comma-separated list of test classes to be ski
 * SOURCES_DIR
 
 Optional, source code directory absolute location in case Buildben agent was not downloaded and put inside the project source code directory itself.
+
+**4.** Choose an execution environment in which the job will run
+
+Example:
+
+```docker:```
+
+**5.** Choose the **first** image which will be the primary container (where all execution occures)
+
+Example:
+
+```- image: cimg/python:3.8.0```
+
+[These primary images can be chosen from here](https://circleci.com/developer/images)
+
+After choosing the primary image, choose the image-tag from the next opened window.
+
+There's an option to add more images under the primary image as "service images" for services within the primary container
+
+Example:
+
+```- image: circleci/postgres:9.6.5-alpine-ram```
 
 **6.** Checkout the code from the repository
 
