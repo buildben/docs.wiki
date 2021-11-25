@@ -8,7 +8,7 @@ Example:
 
 ```version: 2.1```
 
-**3.** Supply the following environment variables at the upper level
+**3.** Supply the following environment variables at the upper level (parameters)
 
 * BUILDBEN_HOST_URL
 
@@ -62,7 +62,7 @@ Example:
 
 [These primary images can be chosen from here](https://circleci.com/developer/images)
 
-After choosing the primary image, choose the image-tag from the next opened window.
+After choosing the primary image, the image-tag can be changed from the next opened window.
 
 There's an option to add more images under the primary image as "service images" for services within the primary container
 
