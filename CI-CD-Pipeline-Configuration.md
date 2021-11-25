@@ -2,13 +2,31 @@ To use the Buildben platform with CircleCI pipeline, need:
 
 **1.** Create ".circleci/config.yml" folder at the base repository to insert the following
 
-**2.** Indicate the CircleCI platform version
+**2.** Indicate the CircleCI platform version at the top of the file
 
 Example:
 
 ```version: 2.1```
 
-**3.** Supply the following environment variables at the upper level
+**3.** Choose an execution environment in which the job will run
+
+Example:
+
+```docker:```
+
+**4.** Choose the **first** image which will be the primary container (where all execution occures)
+
+Example:
+
+```- image: cimg/python:3.8.0```
+
+There's an option to add more images under the primary image as "service images" for services within the primary container
+
+Example:
+
+```- image: circleci/postgres:9.6.5-alpine-ram```
+
+**5.** Supply the following environment variables at the upper level
 
 * BUILDBEN_HOST_URL
 
@@ -48,14 +66,19 @@ Optional, can be populated with a comma-separated list of test classes to be ski
 
 Optional, source code directory absolute location in case Buildben agent was not downloaded and put inside the project source code directory itself.
 
-**4.** Download Buildben agent and apply the execute permissions to it
+**6.** Checkout the code from the repository
+
+Example:
+```- checkout```
+
+**7.** Download Buildben agent and apply the execute permissions to it
 
 ```curl https://buildben-repo.s3.eu-central-1.amazonaws.com/agent -o buildben```
 
 ```chmod +x buildben```
 
-**5.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
+**8.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
 
 ```./buildben mvn surefire:test --settings=settings.xml```
 
-**6.** [CircleCI pipeline example](https://raw.githubusercontent.com/buildben/docs/main/Jenkinsfile)
+**9.** [CircleCI pipeline example](https://raw.githubusercontent.com/buildben/docs/main/Jenkinsfile)
