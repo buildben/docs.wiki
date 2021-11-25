@@ -48,6 +48,13 @@ Optional, can be populated with a comma-separated list of test classes to be ski
 
 Optional, source code directory absolute location in case Buildben agent was not downloaded and put inside the project source code directory itself.
 
+Example for placement:
+
+```parameters:
+     BUILDBEN_HOST_URL:
+     type: string
+     default: "value"```
+
 **4.** Choose an execution environment in which the job will run
 
 Example:
@@ -85,4 +92,4 @@ Example:
 
 ```./buildben mvn surefire:test --settings=settings.xml```
 
-**9.** [CircleCI pipeline example](https://raw.githubusercontent.com/buildben/docs/main/Jenkinsfile)
+**9.** [CircleCI pipeline example](https://github.com/buildben/docs/blob/main/CircleCi_Config.yml)
