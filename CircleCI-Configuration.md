@@ -1,14 +1,16 @@
 To use the Buildben platform with CircleCI pipeline, need:
 
-**1.** Create ".circleci/config.yml" folder at the base repository to insert the following
+**1.** Connect CircleCI to the user which has access to the GitHub project repository
 
-**2.** Indicate the CircleCI platform version at the top of the file
+**2.** Create ".circleci/config.yml" folder at the base repository to insert the following
+
+**3.** Indicate the CircleCI platform version at the top of the file
 
 Example:
 
 ```version: 2.1```
 
-**3.** Supply the following environment variables at the upper level (parameters)
+**4.** Supply the following environment variables at the upper level (parameters)
 
 * BUILDBEN_HOST_URL
 
@@ -48,13 +50,13 @@ Optional, can be populated with a comma-separated list of test classes to be ski
 
 Optional, source code directory absolute location in case Buildben agent was not downloaded and put inside the project source code directory itself.
 
-**4.** Choose an execution environment in which the job will run
+**5.** Choose an execution environment in which the job will run
 
 Example:
 
 ```docker:```
 
-**5.** Choose the **first** image which will be the primary container (where all execution occures)
+**6.** Choose the **first** image which will be the primary container (where all execution occures)
 
 Example:
 
@@ -70,19 +72,21 @@ Example:
 
 ```- image: circleci/postgres:9.6.5-alpine-ram```
 
-**6.** Checkout the code from the repository
+**7.** Checkout the code from the repository
 
 Example:
 ```- checkout```
 
-**7.** Download Buildben agent and apply the execute permissions to it
+**8.** Download Buildben agent and apply the execute permissions to it
 
 ```curl https://buildben-repo.s3.eu-central-1.amazonaws.com/agent -o buildben```
 
 ```chmod +x buildben```
 
-**8.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
+**9.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
 
 ```./buildben mvn surefire:test --settings=settings.xml```
 
-**9.** [CircleCI pipeline example](https://github.com/buildben/docs/blob/main/CircleCi_Config.yml)
+**10.** After committing the changes to the **config.yml** file, a build is being triggered in the CircleCI website
+
+**11.** [CircleCI pipeline example](https://github.com/buildben/docs/blob/main/CircleCi_Config.yml)
