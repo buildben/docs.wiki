@@ -2,55 +2,55 @@ To use the Buildben platform with CircleCI pipeline, need:
 
 **1.** Supply the following environment variables at the upper level (parameters - see example at **6**)
 
-*BUILDBEN_HOST_URL
+* BUILDBEN_HOST_URL
 
-  Required,  Buildben backend link
+    Required, Buildben backend link
 
-  Example:
-  ```http://axxxxx531ff9a194eggfg4566-4556677.eu-central-1.elb.amazonaws.com:8080```
+    Example:
+    ```http://axxxxx531ff9a194eggfg4566-4556677.eu-central-1.elb.amazonaws.com:8080```
 
-*BUILDBEN_S3_REGION
+* BUILDBEN_S3_REGION
 
-  Required, Value can change according to selected region.
+    Required, Value can change according to selected region.
 
-  Example:
-  ```eu-central-1```
+    Example:
+    ```eu-central-1```
 
-*BUILDBEN_S3_BUCKET_NAME
+* BUILDBEN_S3_BUCKET_NAME
 
-  Required, Please do not change the name.
+    Required, Please do not change the name.
 
-  Example:
-  ```buildben-repo```
+    Example:
+    ```buildben-repo```
 
-*BUILDBEN_S3_ACCESS_KEY_ID
+* BUILDBEN_S3_ACCESS_KEY_ID
 
-  Required, Please do not change the name.
+    Required, Please do not change the name.
 
-  Example:
-  ```buildben```
+    Example:
+    ```buildben```
 
-*BUILDBEN_S3_SECRET_ACCESS_KEY
+* BUILDBEN_S3_SECRET_ACCESS_KEY
 
-  Required, Please do not change the name.
+    Required, Please do not change the name.
 
-  Example:
-  ```buildben```
+    Example:
+    ```buildben```
 
-*BUILDBEN_MINIO_URL
+* BUILDBEN_MINIO_URL
 
-  Required, Buildben MinIO link.
+    Required, Buildben MinIO link.
 
-  Example:
-  ```http://44hfmdm123412csdfsdfsds-0090901.eu-central-1.elb.amazonaws.com:9000```
+    Example:
+    ```http://44hfmdm123412csdfsdfsds-0090901.eu-central-1.elb.amazonaws.com:9000```
 
 * SOURCES_DIR
 
-  Optional, source code directory absolute location. (specify if downloaded Buildben agent was not placed inside the project source code directory itself)
+    Optional, source code directory absolute location. (specify if downloaded Buildben agent was not placed inside the project source code directory itself)
 
-*BUILDBEN_SKIP_UNITS
+* BUILDBEN_SKIP_UNITS
 
-  Optional, can be populated with a comma-separated list of test classes to be skipped during execution. 
+    Optional, can be populated with a comma-separated list of test classes to be skipped during execution. 
 
 **Feel free to contact Buildben support for each technology requirement.**
 
