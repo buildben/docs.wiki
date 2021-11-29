@@ -12,12 +12,20 @@ To use the Buildben platform with CircleCI pipeline, need:
 
 **4.** Supply the following environment variables at the upper level (parameters - see syntax example at **11**)
 
-* BUILDBEN_HOST_URL
+* BUILDBEN_AGENT_URL
 
-  Required,  Buildben backend link, copied in step #8 of the Buildben Trial Version EKS Cluster Installation section
+  Required, Buildben agent link.
 
   Example:
-  ```http://axxxxx531ff9a194eggfg4566-4556677.eu-central-1.elb.amazonaws.com:8080```
+
+  ```https://init-agent.<namespace-name>.<cluster-name>.buildben.io/executable```
+
+* BUILDBEN_HOST_URL
+
+  Required,  Buildben backend link.
+
+  Example:
+  ```https://backend.<namespace-name>.<cluster-name>.buildben.io```
 
 * BUILDBEN_S3_REGION
 
@@ -37,18 +45,20 @@ To use the Buildben platform with CircleCI pipeline, need:
 
 * BUILDBEN_MINIO_URL
 
-  Required,  Buildben MinIO link, copied in step #9 of the Buildben Trial Version EKS Cluster Installation section
+  Required,  Buildben MinIO link.
 
   Example:
-  ```http://44hfmdm123412csdfsdfsds-0090901.eu-central-1.elb.amazonaws.com:9000```
-
-* BUILDBEN_SKIP_UNITS
-
-  Optional, can be populated with a comma-separated list of test classes to be skipped during execution. Please contact Buildben support for each technology requirement.
+  ```https://minio.<namespace-name>.<cluster-name>.buildben.io```
 
 * SOURCES_DIR
 
-  Optional, source code directory absolute location in case Buildben agent was not downloaded and put inside the project source code directory itself.
+  Optional, source code directory absolute location. (provide in case Buildben agent was not downloaded and put inside the project source code directory itself.
+
+* BUILDBEN_SKIP_UNITS
+
+  Optional, can be populated with a comma-separated list of test classes to be skipped during execution.
+
+  **Feel free to contact Buildben support for each technology requirement.**
 
 **5.** Choose an execution environment in which the job will run
 
@@ -56,21 +66,13 @@ To use the Buildben platform with CircleCI pipeline, need:
 
   ```docker:```
 
-**6.** Choose the **first** image which will be the primary container (where all execution occures)
+**6.** Choose the **primary** image container, it can be any linux based image
 
   Example:
 
-  ```- image: cimg/openjdk:8.0.232```
+  ```- image: cimg/base:2021.11```
 
-[These primary images can be chosen from here](https://circleci.com/developer/images)
-
-After choosing the primary image, the image-tag can be changed with tags from the next opened window.
-
-There's an option to add more images under the primary image as "service images" for services within the primary container
-
-  Example:
-
-  ```- image: circleci/postgres:9.6.5-alpine-ram```
+  [Convenience Images can be chosen from here](https://circleci.com/developer/images)
 
 **7.** Checkout the code from the repository
 
@@ -80,14 +82,14 @@ There's an option to add more images under the primary image as "service images"
 
 **8.** Download Buildben agent and apply the execute permissions to it
 
-```curl https://buildben-repo.s3.eu-central-1.amazonaws.com/agent -o buildben```
+  ```curl /executable -o buildben```
 
-```chmod +x buildben```
+  ```chmod +x buildben```
 
 **9.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
 
 ```./**buildben** mvn surefire:test --settings=settings.xml```
 
-**10.** After committing the changes to the **config.yml** file, a build is being triggered in the CircleCI website
+**10.** After making changes to the **config.yml** file, a build is being triggered in the CircleCI website
 
 **11.** [CircleCI pipeline example](https://github.com/buildben/docs/blob/main/CircleCi_Config.yml)
