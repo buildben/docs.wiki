@@ -95,7 +95,7 @@ To use the Buildben platform with CircleCI pipeline, need:
 
   ```./buildben mvn surefire:test --settings=settings.xml```
 
-**10.** Configure your project with the config.yml file (from step 2) in CircleCI`s website for the wanted project by clicking "Set Up Project" in "Projects".
+**10.** Configure your project with the config.yml file (from step 2) in CircleCI`s website by clicking "Set Up Project" in "Projects".
 
 **11.** After making changes to the **config.yml** file, a build is being triggered in the CircleCI website
 
