@@ -6,7 +6,7 @@ To use the Buildben platform with CircleCI pipeline, need:
 
 **3.** Indicate the CircleCI platform version at the top of the file
 
-    Example: ```version: 2.1```
+  ```version: 2.1```
 
 **4.** Supply the following environment variables at the upper level (parameters - see syntax example at **11**)
 
@@ -98,7 +98,7 @@ To use the Buildben platform with CircleCI pipeline, need:
 
 **9.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
 
-  ```./buildben mvn surefire:test --settings=settings.xml```
+  ```.//**buildben** mvn surefire:test --settings=settings.xml```
 
 **10.** After making changes to the **config.yml** file, a build is being triggered in the CircleCI website
 
