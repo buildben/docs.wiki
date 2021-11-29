@@ -83,7 +83,7 @@ To use the Buildben platform with CircleCI pipeline, need:
 
 **7.** Checkout the code from the repository
 
-    Example: ```- checkout```
+  Example: ```- checkout```
 
 **8.** Download Buildben agent and apply the execute permissions to it
 
