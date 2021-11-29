@@ -25,30 +25,42 @@ To use the Buildben platform with CircleCI pipeline, need:
   Required,  Buildben backend link.
 
   Example:
+
   ```https://backend.<namespace-name>.<cluster-name>.buildben.io```
-
-* BUILDBEN_S3_REGION
-
-  Required, ```eu-central-1```. Value to be changed in case the different region is used.
-
-* BUILDBEN_S3_BUCKET_NAME
-
-  Required, ```buildben-repo```. Please do not change the name.
-
-* BUILDBEN_S3_ACCESS_KEY_ID
-
-  Required, ```buildben```. Please do not change the name
-
-* BUILDBEN_S3_SECRET_ACCESS_KEY
-
-  Required, ```buildben```. Please do not change the name
 
 * BUILDBEN_MINIO_URL
 
   Required,  Buildben MinIO link.
 
   Example:
+
   ```https://minio.<namespace-name>.<cluster-name>.buildben.io```
+
+* BUILDBEN_S3_REGION
+
+  Required, Change according to selected region.
+
+  Example:
+
+  ```eu-central-1```
+
+* BUILDBEN_S3_BUCKET_NAME
+
+  Required, Please do not change the name.
+
+  ```buildben-repo```
+
+* BUILDBEN_S3_ACCESS_KEY_ID
+
+  Required, Please do not change the name
+
+  ```buildben```
+
+* BUILDBEN_S3_SECRET_ACCESS_KEY
+
+  Required, Please do not change the name
+
+  ```buildben```
 
 * SOURCES_DIR
 
