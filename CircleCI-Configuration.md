@@ -74,33 +74,33 @@ To use the Buildben platform with CircleCI pipeline, need:
 
 **5.** Choose an execution environment in which the job will run
 
-  Example:
+    Example:
 
-  ```docker:```
+    ```docker:```
 
 **6.** Choose the **primary** image container, it can be any linux based image
 
-  Example:
+    Example:
 
-  ```- image: cimg/base:2021.11```
+    ```- image: cimg/base:2021.11```
 
-  [Convenience Images can be chosen from here](https://circleci.com/developer/images)
+    [Convenience Images can be chosen from here](https://circleci.com/developer/images)
 
 **7.** Checkout the code from the repository
 
-  Example:
+    Example:
 
-  ```- checkout```
+    ```- checkout```
 
 **8.** Download Buildben agent and apply the execute permissions to it
 
-  ```curl /executable -o buildben```
+    ```curl /executable -o buildben```
 
-  ```chmod +x buildben```
+    ```chmod +x buildben```
 
 **9.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
 
-```./**buildben** mvn surefire:test --settings=settings.xml```
+  ```./**buildben** mvn surefire:test --settings=settings.xml```
 
 **10.** After making changes to the **config.yml** file, a build is being triggered in the CircleCI website
 
