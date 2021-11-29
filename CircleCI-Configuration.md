@@ -74,15 +74,15 @@ To use the Buildben platform with CircleCI pipeline, need:
 
 **5.** Choose an execution environment in which the job will run
 
-  Example:
+   Example:
 
-  ```docker:```
+   ```docker:```
 
 **6.** Choose the **primary** image container, it can be any linux based image
 
-    Example:
+   Example:
 
-    ```- image: cimg/base:2021.11```
+   ```- image: cimg/base:2021.11```
 
     [Convenience Images can be chosen from here](https://circleci.com/developer/images)
 
