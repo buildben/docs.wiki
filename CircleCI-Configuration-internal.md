@@ -60,7 +60,7 @@ Example:
 
 Example:
 
-```- image: cimg/python:3.8.0```
+```- image: cimg/openjdk:8.0.232```
 
 [These primary images can be chosen from here](https://circleci.com/developer/images)
 
