@@ -52,7 +52,7 @@ To use the Buildben platform with CircleCI pipeline, need:
 
     Optional, can be populated with a comma-separated list of test classes to be skipped during execution. 
 
-**Feel free to contact Buildben support for each technology requirement.**
+  **Feel free to contact Buildben support for each technology requirement.**
 
 **2.** Choose an execution environment in which the job will run
 
