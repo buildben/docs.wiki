@@ -2,19 +2,18 @@ To use the Buildben platform with CircleCI pipeline, need:
 
 **1.** Create ".circleci/config.yml" folder at the base repository to insert the following
 
-   **1.1** Indicate the CircleCI platform version at the top of the file
+* Indicate the CircleCI platform version at the top of the file
 
-      Example:
-      ```version: 2.1```
+  Example:
+  ```version: 2.1```
 
-  **3.** Supply the following environment variables at the upper level (parameters - see syntax example at **12**)
+* Supply the following environment variables at the upper level (parameters - see syntax example at **5**)
 
   * BUILDBEN_AGENT_URL
 
     Required, Buildben agent link.
 
     Example:
-
     ```https://init-agent.<namespace-name>.<cluster-name>.buildben.io/executable```
 
   * BUILDBEN_HOST_URL
@@ -22,7 +21,6 @@ To use the Buildben platform with CircleCI pipeline, need:
     Required,  Buildben backend link.
 
     Example:
-
     ```https://backend.<namespace-name>.<cluster-name>.buildben.io```
 
   * BUILDBEN_MINIO_URL
@@ -30,7 +28,6 @@ To use the Buildben platform with CircleCI pipeline, need:
     Required,  Buildben MinIO link.
 
     Example:
-
     ```https://minio.<namespace-name>.<cluster-name>.buildben.io```
 
   * BUILDBEN_S3_REGION
@@ -38,7 +35,6 @@ To use the Buildben platform with CircleCI pipeline, need:
     Required, Change according to selected region.
 
     Example:
-
     ```eu-central-1```
 
   * BUILDBEN_S3_BUCKET_NAME
@@ -69,34 +65,36 @@ To use the Buildben platform with CircleCI pipeline, need:
 
     **Feel free to contact Buildben support for each technology requirement.**
 
-  **4.** Choose an execution environment in which the job will run
+* Choose an execution environment in which the job will run
 
-     Example: ```docker:```
+  Example: 
+  ```docker:```
 
-  **5.** Choose the **primary** image container, it can be any linux based image
+* Choose the **primary** image container, it can be any linux based image
 
-     Example: ```- image: cimg/base:2021.11```
+  Example: 
+  ```- image: cimg/base:2021.11```
 
-     [Convenience Images can be chosen from here](https://circleci.com/developer/images)
+  [Convenience Images can be chosen from here](https://circleci.com/developer/images)
 
-  **6.** Checkout the code from the repository
+* Checkout the code from the repository
 
-     Example: ```- checkout```
+  ```- checkout```
 
-  **7.** Download Buildben agent and apply the execute permissions to it
+* Download Buildben agent and apply the execute permissions to it
 
-    ```curl BUILDBEN_AGENT_URL -o buildben```
+  ```curl BUILDBEN_AGENT_URL -o buildben```
 
-    ```chmod +x buildben```
+  ```chmod +x buildben```
 
-  **8.** Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
+* Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
 
-    ```./buildben mvn surefire:test --settings=settings.xml```
+  ```./buildben mvn surefire:test --settings=settings.xml```
 
-**9.** Connect CircleCI to the user which has access to the GitHub project repository
+**2.** Connect CircleCI to the user which has access to the GitHub project repository
 
-**10.** Configure your project with the config.yml file (from step 2) in CircleCI`s website by clicking "Set Up Project" in "Projects".
+**3.** Configure your project with the config.yml file (from step 1) in CircleCI`s website by clicking "Set Up Project" in "Projects".
 
-**11.** After making changes to the **config.yml** file, a build is being triggered in the CircleCI website
+**4.** After making changes to the **config.yml** file, a build is being triggered in the CircleCI website
 
-**12.** [CircleCI pipeline example](https://github.com/buildben/docs/blob/main/CircleCi_Config.yml)
+**5.** [CircleCI pipeline example](https://github.com/buildben/docs/blob/main/CircleCi_Config.yml)
