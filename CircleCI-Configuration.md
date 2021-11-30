@@ -2,7 +2,7 @@ To use the Buildben platform with CircleCI pipeline, need:
 
 **1.** Create ".circleci/config.yml" folder at the base repository to insert the following
 
-    2. Indicate the CircleCI platform version at the top of the file
+    1.1 Indicate the CircleCI platform version at the top of the file
 
       Example:
       ```version: 2.1```
