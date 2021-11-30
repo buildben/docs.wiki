@@ -89,7 +89,7 @@ To use the Buildben platform with CircleCI pipeline, need:
 
 * Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
 
-  ```./buildben mvn surefire:test --settings=settings.xml```
+  <code>./<b>buildben</b> mvn surefire:test --settings=settings.xml<code>
 
 **2.** Connect CircleCI to the user which has access to the GitHub project repository
 
