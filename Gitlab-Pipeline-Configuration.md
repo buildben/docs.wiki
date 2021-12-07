@@ -96,4 +96,4 @@ To use the Buildben platform with Gitlab CI pipeline, need:
 
 **4.** After making changes to the **.gitlab-ci.yml** file, a build is being triggered in the Gitlab > CI/CD > Pipelines
 
-**5.** [Gitlab pipeline example](https://github.com/buildben/docs/blob/main/CircleCi_Config.yml)
+**5.** [Gitlab pipeline example](https://github.com/buildben/docs/blob/main/.gitlab-ci.yml)
