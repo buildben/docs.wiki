@@ -13,3 +13,5 @@
 [CI/CD Pipeline Configuration](https://github.com/buildben/docs/wiki/CI-CD-Pipeline-Configuration)
 
 [CircleCI Pipeline Configuration](https://github.com/buildben/docs/wiki/CircleCI-Pipeline-Configuration)
+
+[Gitlab Pipeline Configuration](https://github.com/buildben/docs/wiki/Gitlab-Pipeline-Configuration)
