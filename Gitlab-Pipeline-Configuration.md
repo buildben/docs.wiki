@@ -77,6 +77,8 @@ To use the Buildben platform with Gitlab CI pipeline, need:
           - ci
      ```
 
+  * To change the tag for a specific job just include the "tags:" with the wanted tag inside the wanted job.
+
 * Download Buildben agent and apply the execute permissions to it
 
   ```curl BUILDBEN_AGENT_URL -o buildben```
