@@ -10,7 +10,7 @@ To use the Buildben platform with Gitlab CI pipeline, need:
       name: ubuntu:latest
   ```
 
-* Supply the following environment variables at the upper level (variables - see syntax example at **5**)
+* Supply the following environment variables at the upper level (variables - see syntax example at **4**)
 
   * BUILDBEN_AGENT_URL
 
@@ -68,7 +68,7 @@ To use the Buildben platform with Gitlab CI pipeline, need:
 
     **Feel free to contact Buildben support for each technology requirement.**
 
-* Choose the wanted gitlab-runners for your project (**shared runners**, **specific runners**) by specifing the corresponding tags which will be assigned to the runners at creation time. Note that in the following example the tags are under "default", meaning that **all** jobs will wait for runners that have corresponding tags to run these jobs unless those tags were explicitly changed at the job level.
+* Choose the wanted gitlab-runners (see **2** for creation explenation) for your project (**shared runners**, **specific runners**) by specifying the corresponding tags which will be assigned to the runners at creation time. Note that in the following example the tags are under "default", meaning that **all** jobs will wait for runners that have corresponding tags to run these jobs unless those tags were explicitly changed at the job level.
 
     Example:
      ```
@@ -87,13 +87,13 @@ To use the Buildben platform with Gitlab CI pipeline, need:
 
   <code>./<b>buildben</b> mvn surefire:test --settings=settings.xml<code>
 
-**3.** To create self specific runners:
+**2.** To create self specific runners:
 
   * [Install and start/stop the runners](https://docs.gitlab.com/runner/install/osx.html), additional installation data and requirements are at: Gitlab project > Settings > CI/CD > Runners.
 
   * Verify the runners:
     ```gitlab-runner verify```
 
-**4.** After making changes to the **.gitlab-ci.yml** file, a build is being triggered in the Gitlab > CI/CD > Pipelines
+**3.** After making changes to the **.gitlab-ci.yml** file, a build is being triggered in the Gitlab > CI/CD > Pipelines
 
-**5.** [Gitlab pipeline example](https://github.com/buildben/docs/blob/main/.gitlab-ci.yml)
+**4.** [Gitlab pipeline example](https://github.com/buildben/docs/blob/main/.gitlab-ci.yml)
