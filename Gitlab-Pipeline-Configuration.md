@@ -10,7 +10,7 @@ To use the Buildben platform with Gitlab CI pipeline, need:
       name: ubuntu:latest
   ```
 
-* Supply the following environment variables at the ".gitlab-ci.yml" files upper level (see example at **4**)
+* Supply the following environment variables at the ".gitlab-ci.yml" files upper level (see example at **3**)
 
   * BUILDBEN_AGENT_URL
 
@@ -88,13 +88,7 @@ To use the Buildben platform with Gitlab CI pipeline, need:
       script:
         - ./buildben mvn surefire:test --settings=settings.xml
   ```
-**2.** To create self specific runners:
 
-  * [Install and start/stop the runners](https://docs.gitlab.com/runner/install/osx.html), additional installation data and requirements are at: Gitlab project > Settings > CI/CD > Runners.
+**2.** After making changes to the **.gitlab-ci.yml** file, a build is being triggered in the Gitlab > CI/CD > Pipelines
 
-  * Verify the runners:
-    ```gitlab-runner verify```
-
-**3.** After making changes to the **.gitlab-ci.yml** file, a build is being triggered in the Gitlab > CI/CD > Pipelines
-
-**4.** [Gitlab pipeline example](https://github.com/buildben/docs/blob/main/.gitlab-ci.yml)
+**3.** [Gitlab pipeline example](https://github.com/buildben/docs/blob/main/.gitlab-ci.yml)
