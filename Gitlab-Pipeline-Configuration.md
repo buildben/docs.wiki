@@ -10,7 +10,7 @@ To use the Buildben platform with Gitlab CI pipeline, need:
       name: ubuntu:latest
   ```
 
-* Supply the following environment variables at the upper level (variables - see syntax example at **4**)
+* Supply the following environment variables at the ".gitlab-ci.yml" files upper level (see example at **4**)
 
   * BUILDBEN_AGENT_URL
 
@@ -68,27 +68,26 @@ To use the Buildben platform with Gitlab CI pipeline, need:
 
     **Feel free to contact Buildben support for each technology requirement.**
 
-* Choose the wanted gitlab-runners (see **2** for creation explenation) for your project (**shared runners**, **specific runners**) by specifying the corresponding tags which will be assigned to the runners at creation time. **Note** that in the following example the tags are under "default", meaning that **all** jobs will wait for runners that have corresponding tags to run these jobs unless those tags were explicitly changed at the job level.
-
-    Example:
-     ```
-      default:
-        tags:
-          - ci
-     ```
-
-  * To change the tag for a specific job just include the "tags:" with the wanted tag inside the wanted job.
-
 * Download Buildben agent and apply the execute permissions to it
 
-  ```curl BUILDBEN_AGENT_URL -o buildben```
-
-  ```chmod +x buildben```
+  Example:
+  ```
+    download buildben:
+      stage: download
+      script:
+        - curl $BUILDBEN_AGENT_URL -o buildben
+        - chmod +x buildben
+  ```
 
 * Prefix the regular commands used for tests/compilation execution with buildben executable agent name.
 
-  <code>./<b>buildben</b> mvn surefire:test --settings=settings.xml<code>
-
+  Example:
+  ```
+    mvn test-compile:
+      stage: compile and test
+      script:
+        - ./buildben mvn surefire:test --settings=settings.xml
+  ```
 **2.** To create self specific runners:
 
   * [Install and start/stop the runners](https://docs.gitlab.com/runner/install/osx.html), additional installation data and requirements are at: Gitlab project > Settings > CI/CD > Runners.
