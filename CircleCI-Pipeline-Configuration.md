@@ -7,7 +7,7 @@ To use the Buildben platform with CircleCI pipeline, need:
   Example:
   ```version: 2.1```
 
-* Supply the following environment variables at the upper level (parameters - see syntax example at **5**)
+* Supply the following environment variables at the upper level (see example at **5**)
 
   * BUILDBEN_AGENT_URL
 
